@@ -3,7 +3,6 @@ from datetime import timedelta
 
 import httpx
 from sqlalchemy import select
-from tests.conftest import register_and_login
 
 from app.core.config import get_settings
 from app.core.enums import MessageStatus
@@ -12,6 +11,7 @@ from app.db.session import async_session_scope
 from app.modules.customers.models import Customer
 from app.modules.messaging.models import Message
 from app.workers.send_worker import generate_worker_id, run_reaper
+from tests.conftest import register_and_login
 
 
 async def test_rate_limit_returns_429(client: httpx.AsyncClient, monkeypatch):

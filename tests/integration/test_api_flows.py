@@ -3,11 +3,11 @@ import time
 import uuid
 
 import httpx
-from tests.conftest import register_and_login
 
 from app.core.security import sign_webhook_payload
 from app.scheduler.jobs import run_scheduler_tick
 from app.workers.send_worker import generate_worker_id, run_send_batch
+from tests.conftest import register_and_login
 
 
 async def test_health_and_readiness(client: httpx.AsyncClient):
